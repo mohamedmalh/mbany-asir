@@ -1,0 +1,230 @@
+/* ===========================================================
+   ترميم وتشطيب مباني عسير — page styles
+   RTL, mobile-first. No external fonts, no libraries.
+   =========================================================== */
+
+:root{
+  --petrol:#0B3B42;
+  --petrol-deep:#072A2F;
+  --turq:#35E0C8;
+  --cream:#F7F1E3;
+  --white:#FFFFFF;
+  --ink:#12343A;
+  --muted:#4E6C70;
+  --radius:14px;
+  --bar-h:76px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"SF Arabic","Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.7;
+}
+
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,241,227,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(11,59,66,.08);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo img{height:44px;width:auto}
+.header-cta{display:none;gap:10px}
+
+/* ---------- buttons ---------- */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 16px;border-radius:12px;
+  font-weight:700;font-size:15px;line-height:1.2;
+  text-decoration:none;border:0;
+}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn-lg{padding:14px 20px;font-size:16px;border-radius:14px}
+.btn-lg svg{width:20px;height:20px}
+.btn-call{background:var(--cream);color:var(--petrol);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.btn-wa{background:var(--turq);color:#052A2E;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.btn-outline{background:transparent;color:var(--petrol);box-shadow:inset 0 0 0 1.5px rgba(11,59,66,.28)}
+.btn-fill{background:var(--petrol);color:var(--cream)}
+
+/* ---------- hero ---------- */
+
+.hero{
+  position:relative;
+  min-height:clamp(560px,88svh,700px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:var(--petrol);
+  overflow:hidden;
+}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,
+    rgba(7,42,47,.96) 0%,
+    rgba(7,42,47,.88) 32%,
+    rgba(7,42,47,.48) 62%,
+    rgba(7,42,47,.16) 100%);
+}
+.hero-body{position:relative;z-index:2;padding:34px 20px 38px;max-width:620px}
+.eyebrow{color:var(--turq);font-weight:700;font-size:14px;letter-spacing:.01em;margin-bottom:10px}
+.hero h1{color:var(--cream);font-size:clamp(30px,8.4vw,42px);line-height:1.22;font-weight:800;text-wrap:balance}
+.lede{color:rgba(247,241,227,.9);font-size:16px;margin-top:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-actions .btn{flex:1 1 150px}
+.hero-phone{margin-top:16px;font-size:14px;color:rgba(247,241,227,.72)}
+.hero-phone a{color:var(--turq);text-decoration:none;font-weight:700;letter-spacing:.04em}
+
+/* ---------- sections ---------- */
+
+.section{padding:46px 0;scroll-margin-top:84px}
+.section h2,.areas h2,.cta h2{font-size:clamp(22px,5.6vw,30px);font-weight:800;color:var(--petrol);text-wrap:balance}
+.section-lede{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* ---------- service cards ---------- */
+
+.cards{display:grid;gap:12px;margin-top:22px}
+.card{
+  display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;
+  background:var(--white);border-radius:var(--radius);padding:10px;
+  box-shadow:0 1px 2px rgba(11,59,66,.06);
+}
+.card img{width:104px;height:104px;object-fit:cover;border-radius:10px}
+.card h3{font-size:17px;font-weight:800;color:var(--petrol)}
+.card p{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.6}
+
+/* ---------- gallery ---------- */
+
+.gallery{background:var(--white)}
+.group{margin-top:26px}
+.group h3{
+  font-size:16px;font-weight:800;color:var(--petrol);
+  padding-inline-start:12px;border-inline-start:4px solid var(--turq);
+  line-height:1.2;
+}
+.grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.grid img{
+  flex:1 1 42%;min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;
+  background:rgba(11,59,66,.06);
+}
+
+/* ---------- areas ---------- */
+
+.areas{background:var(--petrol);color:var(--cream);padding:40px 0}
+.areas h2{color:var(--cream)}
+.areas-line{margin-top:10px;font-size:17px;color:rgba(247,241,227,.88)}
+.areas-line b{color:var(--turq);font-weight:700}
+
+/* ---------- closing cta ---------- */
+
+.cta{text-align:center;padding:52px 0 46px}
+.cta-phone{
+  display:inline-block;margin-top:18px;
+  font-size:clamp(30px,9vw,40px);font-weight:800;color:var(--petrol);
+  text-decoration:none;letter-spacing:.03em;
+  border-bottom:3px solid var(--turq);padding-bottom:2px;
+  direction:ltr;unicode-bidi:isolate;
+}
+.cta .hero-actions{justify-content:center;margin-top:24px}
+.cta .hero-actions .btn{flex:0 1 auto;min-width:150px}
+
+/* ---------- footer ---------- */
+
+.site-footer{
+  background:var(--petrol-deep);color:rgba(247,241,227,.72);
+  padding:28px 0 calc(26px + var(--bar-h) + env(safe-area-inset-bottom));
+  font-size:14px;line-height:1.9;
+}
+.f-logo{margin-bottom:8px}
+.f-logo img{height:46px;width:auto}
+.f-phone a{color:var(--turq);text-decoration:none;font-weight:700;letter-spacing:.04em}
+.f-credit{margin-top:14px;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(247,241,227,.68)}
+.f-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(247,241,227,.26)}
+.f-credit a:hover{color:var(--turq)}
+
+/* ---------- mobile sticky bar ---------- */
+
+.mobile-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:60;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(7,42,47,.97);
+  border-top:1px solid rgba(53,224,200,.28);
+  backdrop-filter:blur(6px);
+}
+.bar-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;border-radius:12px;text-decoration:none;
+  font-weight:800;font-size:16px;
+}
+.bar-btn svg{width:20px;height:20px;fill:currentColor}
+.bar-call{background:var(--cream);color:var(--petrol)}
+.bar-wa{background:var(--turq);color:#052A2E}
+
+/* ===========================================================
+   Desktop / tablet
+   =========================================================== */
+
+@media (min-width:700px){
+  .cards{grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{grid-template-columns:none;display:block;padding:0;overflow:hidden;border-radius:16px}
+  .card img{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
+  .card-body{padding:14px 16px 18px}
+  .grid{gap:10px}
+  .grid img{flex:1 1 30%}
+  .hero-actions .btn{flex:0 1 auto}
+}
+
+@media (min-width:900px){
+  .site-footer{padding-bottom:26px}
+  .mobile-bar{display:none}
+  .header-inner{padding-block:14px}
+  .logo img{height:52px}
+  .header-cta{display:flex}
+
+  .hero{
+    display:grid;grid-template-columns:1.02fr .98fr;
+    min-height:600px;align-items:stretch;
+  }
+  .hero::before{display:none}
+  .hero-media{position:relative;inset:auto;grid-column:2;grid-row:1;overflow:hidden;min-height:0}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero-body{
+    grid-column:1;grid-row:1;align-self:center;
+    padding:64px 56px;max-width:none;
+  }
+  .hero h1{font-size:46px}
+  .lede{font-size:17px;max-width:34ch}
+  .hero-actions{margin-top:26px}
+
+  .section{padding:72px 0}
+  .cards{grid-template-columns:repeat(5,1fr);gap:14px}
+  .card h3{font-size:18px}
+  .card p{font-size:14px}
+
+  .group{margin-top:34px}
+  .group h3{font-size:18px}
+  .grid{gap:12px}
+}
+
+@media (min-width:1100px){
+  .hero-body{padding:72px 72px}
+  .hero h1{font-size:52px}
+}
