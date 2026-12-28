@@ -29,6 +29,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
+<script>
+/* TikTok Contact event: fires when a call or WhatsApp button is tapped. */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('tel:') === 0 || h.indexOf('wa.me') !== -1) {
+    try { if (window.ttq) window.ttq.track('Contact'); } catch (err) {}
+  }
+}, true);
+</script>
 </head>
 <body>
 
